@@ -38,7 +38,7 @@ except (ImportError, AttributeError):
     StaticPathConfig = None
 
 
-FRONTEND_VERSION = "1.7.0"
+FRONTEND_VERSION = "1.7.1"
 
 
 async def _async_register_frontend(hass: HomeAssistant) -> None:
@@ -522,10 +522,31 @@ def _async_setup_websocket(hass: HomeAssistant) -> None:
                     })
                     return
 
+                # Check for automation wrapper (e.g. automation:\n  - alias: ...)
+                if "automation" in data:
+                    val = data["automation"]
+                    if isinstance(val, list) and val:
+                        data = dict(val[0])
+                    elif isinstance(val, dict):
+                        first_val = next(iter(val.values())) if val else {}
+                        if isinstance(first_val, dict) and any(k in first_val for k in ("trigger", "triggers", "action", "actions", "sequence", "platform", "service")):
+                            data = dict(first_val)
+                            if "alias" not in data and "name" not in data:
+                                data["alias"] = next(iter(val.keys()))
+                        else:
+                            data = dict(val)
+
                 # Otherwise automation: normalize trigger, action, condition to lists if provided as dict
                 for key in ("trigger", "triggers", "action", "actions", "condition", "conditions"):
                     if key in data and isinstance(data[key], dict):
                         data[key] = [data[key]]
+
+                if "triggers" in data and "trigger" not in data:
+                    data["trigger"] = data.pop("triggers")
+                if "actions" in data and "action" not in data:
+                    data["action"] = data.pop("actions")
+                if "conditions" in data and "condition" not in data:
+                    data["condition"] = data.pop("conditions")
 
                 original_id = data.get("id")
                 if allow_update and original_id:

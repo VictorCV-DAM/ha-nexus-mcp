@@ -261,6 +261,31 @@ show"""
         self.assertEqual(result["data"]["type"], "custom:button-card")
         self.assertEqual(result["data"]["entity"], "switch.enchufe_carga_oukitel")
 
+    async def test_automation_wrapped_in_automation_key(self):
+        handler = self._get_handler()
+        yaml_content = """
+automation:
+  - alias: Ejecutar reinicio del router TP‑Link
+    description: "Ejecuta el rest_command al pulsar el botón"
+    trigger:
+      - platform: state
+        entity_id: input_button.reiniciar_router
+    action:
+      - service: rest_command.reiniciar_router_tplink
+    mode: single
+"""
+        msg = {"id": 9, "type": "nexus_mcp/yaml_to_json", "yaml": yaml_content}
+        await handler(self.hass, self.connection, msg)
+
+        self.connection.send_result.assert_called_once()
+        result = self.connection.send_result.call_args[0][1]
+        self.assertTrue(result.get("is_automation"))
+        self.assertNotIn("automation", result["data"])
+        self.assertEqual(result["data"]["alias"], "Ejecutar reinicio del router TP‑Link")
+        self.assertIn("trigger", result["data"])
+        self.assertIn("action", result["data"])
+        self.assertEqual(result["data"]["action"][0]["service"], "rest_command.reiniciar_router_tplink")
+
 
 if __name__ == "__main__":
     unittest.main()
