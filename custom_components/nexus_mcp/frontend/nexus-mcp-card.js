@@ -1798,15 +1798,6 @@ class NexusMcpCard extends HTMLElement {
       const normLang = (langLabel || "").toLowerCase();
       const isYaml = !normLang || normLang === "yaml" || normLang === "yml" || normLang === "ha" || normLang === "homeassistant";
 
-      const HELPER_DOMAINS = [
-        "input_boolean", "input_number", "input_select", "input_text",
-        "input_datetime", "input_button", "counter", "timer", "schedule"
-      ];
-      const isHelper = isYaml && HELPER_DOMAINS.some((hd) => {
-        const re = new RegExp(`(?:^|\\n)\\s*(?:${hd}:|(?:type|domain|platform|helper|helper_type):\\s*['"]?${hd}['"]?)`, "i");
-        return re.test(cleanCode) || cleanCode.includes(`${hd}:`);
-      });
-
       const CARD_TYPES = [
         "tile", "entities", "entity", "glance", "button", "gauge", "markdown",
         "thermostat", "weather-forecast", "light", "alarm-panel", "picture",
@@ -1814,7 +1805,7 @@ class NexusMcpCard extends HTMLElement {
         "statistics-graph", "logbook", "media-control", "map", "iframe",
         "grid", "vertical-stack", "horizontal-stack", "area", "sensor"
       ];
-      const isCard = isYaml && !isHelper && (
+      const isCard = isYaml && (
         CARD_TYPES.some((ct) => cleanCode.includes(`type: ${ct}`) || cleanCode.includes(`type: '${ct}'`) || cleanCode.includes(`type: "${ct}"`)) ||
         cleanCode.includes("type: custom:") ||
         cleanCode.includes("-card") ||
@@ -1824,15 +1815,24 @@ class NexusMcpCard extends HTMLElement {
 
       const hasTrigger = cleanCode.includes("trigger:") || cleanCode.includes("triggers:") || cleanCode.includes("platform:");
       const hasAction = cleanCode.includes("action:") || cleanCode.includes("actions:") || cleanCode.includes("service:");
-      const isAutomation = isYaml && !isHelper && !isCard && hasTrigger && hasAction;
+      const isAutomation = isYaml && !isCard && (cleanCode.includes("automation:") || (hasTrigger && hasAction));
 
-      const isScript = isYaml && !isHelper && !isCard && !isAutomation && (
+      const isScript = isYaml && !isCard && !isAutomation && (
         cleanCode.includes("sequence:") || cleanCode.includes("script:") || (hasAction && !hasTrigger)
       );
 
-      const isScene = isYaml && !isHelper && !isCard && !isAutomation && !isScript && (
+      const isScene = isYaml && !isCard && !isAutomation && !isScript && (
         cleanCode.includes("scene:") || (cleanCode.includes("entities:") && !hasTrigger && !cleanCode.includes("sequence:"))
       );
+
+      const HELPER_DOMAINS = [
+        "input_boolean", "input_number", "input_select", "input_text",
+        "input_datetime", "input_button", "counter", "timer", "schedule"
+      ];
+      const isHelper = isYaml && !isCard && !isAutomation && !isScript && !isScene && HELPER_DOMAINS.some((hd) => {
+        const re = new RegExp(`(?:^|\\n)[ \\t]{0,2}(?:${hd}:|(?:type|domain|platform|helper|helper_type):\\s*['"]?${hd}['"]?)`, "i");
+        return re.test(cleanCode) || cleanCode.includes(`${hd}:`);
+      });
 
       let resType = null;
       if (isCard) resType = "card";
@@ -3050,7 +3050,7 @@ class NexusMcpCardEditor extends HTMLElement {
 customElements.define("nexus-mcp-card", NexusMcpCard);
 customElements.define("nexus-mcp-card-editor", NexusMcpCardEditor);
 console.info(
-  "%c NEXUS MCP CARD %c v1.6.9 Ready ",
+  "%c NEXUS MCP CARD %c v1.7.0 Ready ",
   "color: white; background: #03a9f4; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;",
   "color: #03a9f4; background: #e1f5fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;"
 );
