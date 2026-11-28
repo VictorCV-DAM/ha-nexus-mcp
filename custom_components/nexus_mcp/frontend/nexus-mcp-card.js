@@ -1,5 +1,5 @@
 /**
- * Nexus MCP Plug & Play Card for Home Assistant (v1.6.7)
+ * Nexus MCP Plug & Play Card for Home Assistant (v1.6.0 + i18n)
  * Interactive Multi-Agent AI Selector, Real-Time Chat, History & Assist.
  */
 
@@ -7,11 +7,212 @@ window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === "nexus-mcp-card")) {
   window.customCards.push({
     type: "nexus-mcp-card",
-    name: "Nexus MCP Chat & Historial",
-    description: "Tarjeta interactiva para chatear con cualquier IA de Home Assistant, cambiar de modelo en vivo y gestionar historiales.",
+    name: "Nexus MCP Chat",
+    description: "Chat with any Home Assistant AI agent, switch models live and manage history.",
     preview: true,
     documentationURL: "https://github.com/VictorCV-DAM/ha-nexus-mcp",
   });
+}
+
+// ---------------------------------------------------------------------------
+// Übersetzungen
+// Neue Sprache: Block kopieren, Sprachcode als Schlüssel (z. B. "fr") eintragen
+// und die Texte übersetzen. Fehlende Schlüssel fallen automatisch auf Englisch
+// zurück. Platzhalter wie {n} werden beim Aufruf ersetzt.
+// ---------------------------------------------------------------------------
+const NEXUS_TRANSLATIONS = {
+  en: {
+    _language_name: "English",
+    stop_query: "Stop query (Esc)",
+    send: "Send",
+    query_stopped: "⏹️ *Query stopped by user.*",
+    input_placeholder: "Type a message or paste an image (Ctrl+V)...",
+    reset_conversation: "Reset Conversation",
+    open_assist: "Open Assist / Voice",
+    attach_image: "Attach image (or paste with Ctrl+V)",
+    remove_image: "Remove image",
+    select_model: "Select AI / Model",
+    image_attached: "Attached image (ready to send)",
+    configure: "Configure Nexus MCP",
+    quick_reload: "Quick reload Home Assistant",
+    badge_vision: "Vision",
+    badge_text: "Text",
+    vision_model: "Vision model: supports image analysis",
+    text_model: "Text-only model: does not support images",
+    searching_agents: "Searching for AIs...",
+    copy_code: "Copy code",
+    create_automation_n: "Create and Activate Automation #{n} in Home Assistant",
+    create_automation: "Create and Activate Automation in Home Assistant",
+    create_helper_n: "Create Helper #{n} in Home Assistant",
+    create_helper: "Create Helper in Home Assistant",
+    empty_title: "No messages with this AI yet.",
+    empty_hint: "Type below, paste an image (Ctrl+V), or press the microphone.",
+    label_user: "🧑 You",
+    label_ai: "AI",
+    image_alt: "Attached image",
+    copy_text: "Copy text to clipboard",
+    creating: "Creating...",
+    invalid_automation: "Invalid automation format",
+    automation_created: "Automation active!",
+    error_creating: "Error creating",
+    creating_helper: "Creating helper...",
+    invalid_helper: "Unrecognized helper format",
+    helper_created: "Helper active in Home Assistant!",
+    error_creating_helper: "Error creating helper",
+    copied: "Copied!",
+    editor_agent_auto: "(Automatic / Live Selector)",
+    editor_title: "Card Title",
+    editor_agent: "Default AI / Agent (Optional)",
+    editor_language: "Interface Language",
+    editor_language_auto: "(Automatic based on Home Assistant)",
+    editor_tip: "The card includes a live selector in its header to switch AI models on the fly.",
+    analyze_image_prompt: "Analyze this attached image.",
+    thinking_image: "Analyzing image and thinking...",
+    thinking: "Thinking...",
+    timeout: "Timeout. The model or server took too long to respond.",
+    image_processed: "Image processed successfully.",
+    command_processed: "Command processed successfully.",
+    processing_error: "Processing error",
+    image_preview_alt: "Preview",
+  },
+  de: {
+    _language_name: "Deutsch",
+    stop_query: "Anfrage stoppen (Esc)",
+    send: "Senden",
+    query_stopped: "⏹️ *Anfrage vom Benutzer gestoppt.*",
+    input_placeholder: "Nachricht eingeben oder Bild einfügen (Strg+V)...",
+    reset_conversation: "Unterhaltung zurücksetzen",
+    open_assist: "Assist / Sprache öffnen",
+    attach_image: "Bild anhängen (oder mit Strg+V einfügen)",
+    remove_image: "Bild entfernen",
+    select_model: "KI / Modell auswählen",
+    image_attached: "Angehängtes Bild (bereit zum Senden)",
+    configure: "Nexus MCP konfigurieren",
+    quick_reload: "Home Assistant schnell neu laden",
+    badge_vision: "Bild",
+    badge_text: "Text",
+    vision_model: "Modell mit Bilderkennung: unterstützt Bildanalyse",
+    text_model: "Reines Textmodell: unterstützt keine Bilder",
+    searching_agents: "Suche nach KIs...",
+    copy_code: "Code kopieren",
+    create_automation_n: "Automatisierung #{n} in Home Assistant erstellen und aktivieren",
+    create_automation: "Automatisierung in Home Assistant erstellen und aktivieren",
+    create_helper_n: "Helfer #{n} in Home Assistant erstellen",
+    create_helper: "Helfer in Home Assistant erstellen",
+    empty_title: "Noch keine Nachrichten mit dieser KI.",
+    empty_hint: "Unten schreiben, ein Bild einfügen (Strg+V) oder auf das Mikrofon tippen.",
+    label_user: "🧑 Du",
+    label_ai: "KI",
+    image_alt: "Angehängtes Bild",
+    copy_text: "Text in die Zwischenablage kopieren",
+    creating: "Wird erstellt...",
+    invalid_automation: "Ungültiges Automatisierungsformat",
+    automation_created: "Automatisierung erstellt und aktiv!",
+    error_creating: "Fehler beim Erstellen",
+    creating_helper: "Helfer wird erstellt...",
+    invalid_helper: "Helferformat nicht erkannt",
+    helper_created: "Helfer in Home Assistant erstellt!",
+    error_creating_helper: "Fehler beim Erstellen des Helfers",
+    copied: "Kopiert!",
+    editor_agent_auto: "(Automatisch / Live-Auswahl)",
+    editor_title: "Kartentitel",
+    editor_agent: "Standard-KI / Agent (optional)",
+    editor_language: "Sprache der Oberfläche",
+    editor_language_auto: "(Automatisch nach Home Assistant)",
+    editor_tip: "Die Karte hat in der Kopfzeile eine Auswahl, mit der du das KI-Modell jederzeit wechseln kannst.",
+    analyze_image_prompt: "Analysiere dieses angehängte Bild.",
+    thinking_image: "Analysiere Bild und denke nach...",
+    thinking: "Denke nach...",
+    timeout: "Zeitüberschreitung. Das Modell oder der Server hat zu lange für die Antwort gebraucht.",
+    image_processed: "Bild erfolgreich verarbeitet.",
+    command_processed: "Befehl erfolgreich verarbeitet.",
+    processing_error: "Fehler bei der Verarbeitung",
+    image_preview_alt: "Vorschau",
+  },
+  es: {
+    _language_name: "Español",
+    stop_query: "Detener consulta (Esc)",
+    send: "Enviar",
+    query_stopped: "⏹️ *Consulta detenida por el usuario.*",
+    input_placeholder: "Escribe un mensaje o pega una imagen (Ctrl+V)...",
+    reset_conversation: "Reiniciar Conversación",
+    open_assist: "Abrir Assist / Voz",
+    attach_image: "Adjuntar imagen (o pega con Ctrl+V)",
+    remove_image: "Eliminar imagen",
+    select_model: "Seleccionar IA / Modelo",
+    image_attached: "Imagen adjunta (lista para enviar)",
+    configure: "Configurar Nexus MCP",
+    quick_reload: "Recarga rápida de Home Assistant",
+    badge_vision: "Visión",
+    badge_text: "Texto",
+    vision_model: "Modelo con visión: admite análisis de imágenes",
+    text_model: "Modelo solo de texto: no admite imágenes",
+    searching_agents: "Buscando IAs...",
+    copy_code: "Copiar código",
+    create_automation_n: "Crear y Activar Automatización #{n} en Home Assistant",
+    create_automation: "Crear y Activar Automatización en Home Assistant",
+    create_helper_n: "Crear Ayudante #{n} en Home Assistant",
+    create_helper: "Crear Ayudante en Home Assistant",
+    empty_title: "Sin mensajes con esta IA.",
+    empty_hint: "Escribe abajo, pega una imagen (Ctrl+V) o pulsa el micrófono.",
+    label_user: "🧑 Tú",
+    label_ai: "IA",
+    image_alt: "Imagen adjunta",
+    copy_text: "Copiar texto al portapapeles",
+    creating: "Creando...",
+    invalid_automation: "Formato de automatización no válido",
+    automation_created: "¡Automatización creada y activa!",
+    error_creating: "Error al crear",
+    creating_helper: "Creando ayudante...",
+    invalid_helper: "Formato de ayudante no reconocido",
+    helper_created: "¡Ayudante creado en Home Assistant!",
+    error_creating_helper: "Error al crear ayudante",
+    copied: "¡Copiado!",
+    editor_agent_auto: "(Automático / Selector en vivo)",
+    editor_title: "Título de la tarjeta",
+    editor_agent: "IA / Agente predeterminado (Opcional)",
+    editor_language: "Idioma de la interfaz",
+    editor_language_auto: "(Automático según Home Assistant)",
+    editor_tip: "La tarjeta incluye un selector en su cabecera para cambiar de modelo de IA al vuelo.",
+    analyze_image_prompt: "Analiza esta imagen adjunta.",
+    thinking_image: "Analizando imagen y pensando...",
+    thinking: "Pensando...",
+    timeout: "Tiempo de espera agotado. El modelo o servidor tardó demasiado en responder.",
+    image_processed: "Imagen procesada correctamente.",
+    command_processed: "Comando procesado correctamente.",
+    processing_error: "Error al procesar",
+    image_preview_alt: "Vista previa",
+  },
+};
+
+const NEXUS_FALLBACK_LANG = "en";
+
+function nexusResolveLang(config, hass) {
+  const pick = (code) => {
+    const short = String(code || "").toLowerCase().slice(0, 2);
+    return NEXUS_TRANSLATIONS[short] ? short : null;
+  };
+  const configured = config && config.language && pick(config.language);
+  if (configured) return configured;
+  const haObj = hass || document.querySelector("home-assistant")?.hass;
+  return (
+    pick(haObj?.locale?.language) ||
+    pick(haObj?.language) ||
+    pick(haObj?.selectedLanguage) ||
+    pick(navigator.language) ||
+    NEXUS_FALLBACK_LANG
+  );
+}
+
+function nexusT(lang, key, vars) {
+  const dict = NEXUS_TRANSLATIONS[lang] || {};
+  let text = dict[key] ?? NEXUS_TRANSLATIONS[NEXUS_FALLBACK_LANG][key] ?? key;
+  if (vars) {
+    for (const [name, value] of Object.entries(vars)) {
+      text = text.split(`{${name}}`).join(String(value));
+    }
+  }
+  return text;
 }
 
 function escapeHtml(str) {
@@ -127,10 +328,6 @@ class NexusMcpCard extends HTMLElement {
       }
     }
 
-    if (!this._cachedLovelaceConfig && hass) {
-      this._loadDashboardConfig();
-    }
-
     if (!oldHass || oldHass.language !== hass.language || oldHass.locale?.language !== hass.locale?.language) {
       this._updateTranslations();
       this._updateAgentDropdown();
@@ -140,248 +337,6 @@ class NexusMcpCard extends HTMLElement {
       }
       this._updateMessagesView();
     }
-  }
-
-  async _loadDashboardConfig() {
-    if (!this._hass) return;
-    const pathname = window.location.pathname || "";
-    const pathParts = pathname.split("/").filter(Boolean);
-    let urlPath = (pathParts.length > 0 && pathParts[0] !== "lovelace") ? pathParts[0] : null;
-    try {
-      let res = await this._hass.callWS({ type: "lovelace/config", url_path: urlPath });
-      if (!res || !Array.isArray(res.views) || res.views.length === 0) {
-        res = await this._hass.callWS({ type: "lovelace/config", url_path: "mi-casa" });
-      }
-      if (res && Array.isArray(res.views)) {
-        this._cachedLovelaceConfig = res;
-      }
-    } catch (_) {}
-  }
-
-  _normalizeString(str) {
-    if (!str) return "";
-    return String(str)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]/g, " ")
-      .trim()
-      .replace(/\s+/g, " ");
-  }
-
-  _checkResourceExists(resType, cleanCode) {
-    if (!this._hass) return false;
-    const states = this._hass.states || {};
-
-    if (resType === "helper") {
-      const HELPER_DOMAINS = [
-        "input_boolean", "input_number", "input_select", "input_text",
-        "input_datetime", "input_button", "counter", "timer", "schedule"
-      ];
-      let foundDomain = null;
-      let slug = null;
-      for (const hd of HELPER_DOMAINS) {
-        const domainRegex = new RegExp(`(?:^|\\n)\\s*${hd}:(?:\\s*\\n\\s*([a-z0-9_]+):)?`, "i");
-        const m = cleanCode.match(domainRegex);
-        if (m) {
-          foundDomain = hd;
-          if (m[1]) slug = m[1].trim().toLowerCase();
-          break;
-        }
-      }
-      if (!foundDomain) {
-        const typeMatch = cleanCode.match(/(?:type|domain|platform):\s*['"]?([a-z0-9_]+)['"]?/i);
-        if (typeMatch && HELPER_DOMAINS.includes(typeMatch[1].toLowerCase())) {
-          foundDomain = typeMatch[1].toLowerCase();
-        }
-      }
-      if (!foundDomain) return false;
-
-      // Check explicit entity_id
-      const entMatch = cleanCode.match(/entity_id:\s*['"]?([a-z0-9_]+\.[a-z0-9_]+)['"]?/i);
-      if (entMatch && states[entMatch[1].toLowerCase()]) return true;
-
-      // Check target slug
-      const idMatch = cleanCode.match(/(?:^|\n)\s*(?:id|helper_id):\s*['"]?([a-z0-9_]+)['"]?/i);
-      const targetSlug = slug || (idMatch ? idMatch[1].trim().toLowerCase() : null);
-      if (targetSlug && states[`${foundDomain}.${targetSlug}`]) return true;
-
-      // Check by friendly_name and slug with strict normalized match
-      const nameMatch = cleanCode.match(/(?:^|\n)\s*name:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetName = nameMatch ? nameMatch[1].trim() : null;
-      const normTargetName = this._normalizeString(targetName);
-      const normTargetSlug = this._normalizeString(targetSlug);
-
-      for (const entityId in states) {
-        if (entityId.startsWith(`${foundDomain}.`)) {
-          const fn = states[entityId]?.attributes?.friendly_name;
-          const eSlug = entityId.substring(foundDomain.length + 1);
-          const normFn = this._normalizeString(fn);
-          const normESlug = this._normalizeString(eSlug);
-
-          if (targetSlug && (eSlug === targetSlug || (normTargetSlug && normTargetSlug === normESlug))) return true;
-          if (normTargetName && normFn && normTargetName === normFn) return true;
-          if (normTargetName && normESlug && normTargetName === normESlug) return true;
-        }
-      }
-
-      // Check session memory of recently created entities
-      if (Array.isArray(this._lastCreatedEntities)) {
-        for (const created of this._lastCreatedEntities) {
-          if (created.domain === foundDomain) {
-            const normCreatedName = this._normalizeString(created.name);
-            const normCreatedId = this._normalizeString(created.id);
-            if (targetSlug && (created.id === targetSlug || (normTargetSlug && normTargetSlug === normCreatedId))) return true;
-            if (normTargetName && normCreatedName && normTargetName === normCreatedName) return true;
-          }
-        }
-      }
-
-      return false;
-    }
-
-    if (resType === "automation") {
-      const idMatch = cleanCode.match(/(?:^|\n)\s*id:\s*['"]?([^'"\n]+)['"]?/i);
-      const autoId = idMatch ? idMatch[1].trim() : null;
-      if (autoId) {
-        if (states[`automation.${autoId}`]) return true;
-        for (const eid in states) {
-          if (eid.startsWith("automation.")) {
-            if (states[eid]?.attributes?.id === autoId) return true;
-          }
-        }
-      }
-
-      // Check explicit entity_id if specified in YAML
-      const entMatch = cleanCode.match(/(?:^|\n)\s*entity_id:\s*['"]?(automation\.[a-z0-9_]+)['"]?/i);
-      if (entMatch && states[entMatch[1].toLowerCase()]) return true;
-
-      const aliasMatch = cleanCode.match(/(?:^|\n)\s*alias:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetAlias = aliasMatch ? aliasMatch[1].trim() : null;
-      const normTargetAlias = this._normalizeString(targetAlias);
-      const isNexusGeneratedId = autoId && autoId.startsWith("nexus_");
-      const normAutoId = autoId && !isNexusGeneratedId ? this._normalizeString(autoId) : "";
-
-      if (normTargetAlias || normAutoId) {
-        for (const eid in states) {
-          if (eid.startsWith("automation.")) {
-            const fn = states[eid]?.attributes?.friendly_name;
-            const normFn = this._normalizeString(fn);
-            // Strict exact normalized alias comparison
-            if (normTargetAlias && normFn && normTargetAlias === normFn) return true;
-
-            // Strict slug comparison ONLY if autoId is not autogenerated 'nexus_'
-            if (normAutoId) {
-              const eSlug = eid.substring(11).toLowerCase();
-              if (autoId.toLowerCase() === eSlug) return true;
-              const normSlug = this._normalizeString(eSlug);
-              if (normAutoId === normSlug) return true;
-            }
-          }
-        }
-      }
-      return false;
-    }
-
-    if (resType === "script") {
-      const slugMatch = cleanCode.match(/(?:^|\n)\s*script:\s*\n\s*([a-z0-9_]+):/i);
-      const idMatch = cleanCode.match(/(?:^|\n)\s*id:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetSlug = (slugMatch && slugMatch[1]) || (idMatch && idMatch[1]);
-      if (targetSlug && states[`script.${targetSlug.trim().toLowerCase()}`]) return true;
-
-      const entMatch = cleanCode.match(/(?:^|\n)\s*entity_id:\s*['"]?(script\.[a-z0-9_]+)['"]?/i);
-      if (entMatch && states[entMatch[1].toLowerCase()]) return true;
-
-      const aliasMatch = cleanCode.match(/(?:^|\n)\s*alias:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetAlias = aliasMatch ? aliasMatch[1].trim() : null;
-      const normTargetAlias = this._normalizeString(targetAlias);
-      const isNexusGeneratedId = targetSlug && targetSlug.startsWith("nexus_");
-      const normTargetSlug = targetSlug && !isNexusGeneratedId ? this._normalizeString(targetSlug) : "";
-
-      if (normTargetAlias || normTargetSlug) {
-        for (const eid in states) {
-          if (eid.startsWith("script.")) {
-            const fn = states[eid]?.attributes?.friendly_name;
-            const normFn = this._normalizeString(fn);
-            if (normTargetAlias && normFn && normTargetAlias === normFn) return true;
-
-            if (normTargetSlug) {
-              const sSlug = eid.substring(7).toLowerCase();
-              if (targetSlug.toLowerCase() === sSlug) return true;
-              const normSlug = this._normalizeString(sSlug);
-              if (normTargetSlug === normSlug) return true;
-            }
-          }
-        }
-      }
-      return false;
-    }
-
-    if (resType === "scene") {
-      const slugMatch = cleanCode.match(/(?:^|\n)\s*scene:\s*\n\s*([a-z0-9_]+):/i);
-      const idMatch = cleanCode.match(/(?:^|\n)\s*id:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetSlug = (slugMatch && slugMatch[1]) || (idMatch && idMatch[1]);
-      if (targetSlug && states[`scene.${targetSlug.trim().toLowerCase()}`]) return true;
-
-      const entMatch = cleanCode.match(/(?:^|\n)\s*entity_id:\s*['"]?(scene\.[a-z0-9_]+)['"]?/i);
-      if (entMatch && states[entMatch[1].toLowerCase()]) return true;
-
-      const nameMatch = cleanCode.match(/(?:^|\n)\s*name:\s*['"]?([^'"\n]+)['"]?/i);
-      const targetName = nameMatch ? nameMatch[1].trim() : null;
-      const normTargetName = this._normalizeString(targetName);
-      const isNexusGeneratedId = targetSlug && targetSlug.startsWith("nexus_");
-      const normTargetSlug = targetSlug && !isNexusGeneratedId ? this._normalizeString(targetSlug) : "";
-
-      if (normTargetName || normTargetSlug) {
-        for (const eid in states) {
-          if (eid.startsWith("scene.")) {
-            const fn = states[eid]?.attributes?.friendly_name;
-            const normFn = this._normalizeString(fn);
-            if (normTargetName && normFn && normTargetName === normFn) return true;
-
-            if (normTargetSlug) {
-              const sSlug = eid.substring(6).toLowerCase();
-              if (targetSlug.toLowerCase() === sSlug) return true;
-              const normSlug = this._normalizeString(sSlug);
-              if (normTargetSlug === normSlug) return true;
-            }
-          }
-        }
-      }
-      return false;
-    }
-
-    if (resType === "card") {
-      if (this._cachedLovelaceConfig && Array.isArray(this._cachedLovelaceConfig.views)) {
-        const idMatch = cleanCode.match(/(?:^|\n)\s*(?:id|card_id):\s*['"]?([^'"\n]+)['"]?/i);
-        const cardId = idMatch ? idMatch[1].trim() : null;
-
-        const nameMatch = cleanCode.match(/(?:^|\n)\s*(?:title|name):\s*['"]?([^'"\n]+)['"]?/i);
-        const cardTitle = nameMatch ? nameMatch[1].trim() : "";
-        const normCardTitle = this._normalizeString(cardTitle);
-
-        for (const v of this._cachedLovelaceConfig.views) {
-          let vCards = Array.isArray(v.cards) ? [...v.cards] : [];
-          if (Array.isArray(v.sections)) {
-            for (const s of v.sections) {
-              if (Array.isArray(s.cards)) vCards.push(...s.cards);
-            }
-          }
-          for (const c of vCards) {
-            if (!c || typeof c !== "object") continue;
-            if (cardId && (c.id === cardId || c.card_id === cardId)) return true;
-            if (normCardTitle && normCardTitle.length >= 3) {
-              const cTitle = (c.title || c.name || "").trim();
-              const normCTitle = this._normalizeString(cTitle);
-              if (normCTitle && normCardTitle === normCTitle) return true;
-            }
-          }
-        }
-      }
-      return false;
-    }
-
-    return false;
   }
 
   _getAvailableAgents() {
@@ -470,36 +425,32 @@ class NexusMcpCard extends HTMLElement {
     }
   }
 
+  _lang() {
+    return nexusResolveLang(this._config, this._hass);
+  }
+
+  _t(key, vars) {
+    return nexusT(this._lang(), key, vars);
+  }
+
   _isSpanish() {
-    if (this._config && this._config.language) {
-      return this._config.language === "es";
-    }
-    const haObj = this._hass || document.querySelector("home-assistant")?.hass;
-    const lang = String(
-      haObj?.locale?.language ||
-      haObj?.language ||
-      haObj?.selectedLanguage ||
-      navigator.language ||
-      "en"
-    ).toLowerCase();
-    return lang.startsWith("es");
+    return this._lang() === "es";
   }
 
   _updateSendButtonState() {
     if (!this.shadowRoot) return;
     const sendBtn = this.shadowRoot.getElementById("btn-send");
     if (!sendBtn) return;
-    const isEs = this._isSpanish();
 
     if (this._isSending) {
       sendBtn.disabled = false;
       sendBtn.classList.add("btn-stop");
-      sendBtn.title = isEs ? "Detener consulta (Esc)" : "Stop query (Esc)";
+      sendBtn.title = this._t("stop_query");
       sendBtn.innerHTML = `<ha-icon icon="mdi:stop"></ha-icon>`;
     } else {
       sendBtn.disabled = false;
       sendBtn.classList.remove("btn-stop");
-      sendBtn.title = isEs ? "Enviar" : "Send";
+      sendBtn.title = this._t("send");
       sendBtn.innerHTML = `<ha-icon icon="mdi:send"></ha-icon>`;
     }
   }
@@ -516,7 +467,6 @@ class NexusMcpCard extends HTMLElement {
       if (waiting) waiting.remove();
     }
 
-    const isEs = this._isSpanish();
     const agents = this._getAvailableAgents();
     const currentAgent = agents.find((a) => a.id === this._selectedAgent);
     const agentName = currentAgent ? currentAgent.name : "Nexus MCP";
@@ -524,7 +474,7 @@ class NexusMcpCard extends HTMLElement {
     this._messages.push({
       role: "assistant",
       agent_name: agentName,
-      content: isEs ? "⏹️ *Consulta detenida por el usuario.*" : "⏹️ *Query stopped by user.*",
+      content: this._t("query_stopped"),
       timestamp: Date.now(),
     });
     this._saveHistoryForAgent(this._selectedAgent);
@@ -535,74 +485,65 @@ class NexusMcpCard extends HTMLElement {
 
   _updateTranslations() {
     if (!this.shadowRoot) return;
-    const isEs = this._isSpanish();
 
     const input = this.shadowRoot.getElementById("chat-input");
     if (input) {
-      input.placeholder = isEs
-        ? "Escribe un mensaje o pega una imagen (Ctrl+V)..."
-        : "Type a message or paste an image (Ctrl+V)...";
+      input.placeholder = this._t("input_placeholder");
     }
 
     const sendBtn = this.shadowRoot.getElementById("btn-send");
     if (sendBtn) {
       if (this._isSending) {
-        sendBtn.title = isEs ? "Detener consulta (Esc)" : "Stop query (Esc)";
+        sendBtn.title = this._t("stop_query");
       } else {
-        sendBtn.title = isEs ? "Enviar" : "Send";
+        sendBtn.title = this._t("send");
       }
     }
 
     const resetBtn = this.shadowRoot.getElementById("btn-reset");
     if (resetBtn) {
-      resetBtn.title = isEs ? "Reiniciar Conversación" : "Reset Conversation";
+      resetBtn.title = this._t("reset_conversation");
     }
 
     const assistBtn = this.shadowRoot.getElementById("btn-assist");
     if (assistBtn) {
-      assistBtn.title = isEs ? "Abrir Assist / Voz" : "Open Assist / Voice";
+      assistBtn.title = this._t("open_assist");
     }
 
     const attachBtn = this.shadowRoot.getElementById("btn-attach");
     if (attachBtn) {
-      attachBtn.title = isEs
-        ? "Adjuntar imagen (o pega con Ctrl+V)"
-        : "Attach image (or paste with Ctrl+V)";
+      attachBtn.title = this._t("attach_image");
     }
 
     const removeImgBtn = this.shadowRoot.getElementById("btn-remove-image");
     if (removeImgBtn) {
-      removeImgBtn.title = isEs ? "Eliminar imagen" : "Remove image";
+      removeImgBtn.title = this._t("remove_image");
     }
 
     const agentSelect = this.shadowRoot.getElementById("agent-select");
     if (agentSelect) {
-      agentSelect.title = isEs ? "Seleccionar IA / Modelo" : "Select AI / Model";
+      agentSelect.title = this._t("select_model");
     }
 
     const previewCaption = this.shadowRoot.querySelector(".preview-caption");
     if (previewCaption) {
-      previewCaption.textContent = isEs
-        ? "Imagen adjunta (lista para enviar)"
-        : "Attached image (ready to send)";
+      previewCaption.textContent = this._t("image_attached");
     }
   }
 
   _render() {
     if (!this.shadowRoot) return;
 
-    const isEs = this._isSpanish();
-    const txtConfig = isEs ? "Configurar Nexus MCP" : "Configure Nexus MCP";
-    const txtSelectModel = isEs ? "Seleccionar IA / Modelo" : "Select AI / Model";
-    const txtAssist = isEs ? "Abrir Assist / Voz" : "Open Assist / Voice";
-    const txtQuickReload = isEs ? "Recarga rápida de Home Assistant" : "Quick reload Home Assistant";
-    const txtUndo = isEs ? "Deshacer último cambio" : "Undo last change";
-    const txtReset = isEs ? "Reiniciar Conversación" : "Reset Conversation";
-    const txtRemoveImg = isEs ? "Eliminar imagen" : "Remove image";
-    const txtAttached = isEs ? "Imagen adjunta (lista para enviar)" : "Attached image (ready to send)";
-    const txtAttach = isEs ? "Adjuntar imagen (o pega con Ctrl+V)" : "Attach image (or paste with Ctrl+V)";
-    const txtPlaceholder = isEs ? "Escribe un mensaje o pega una imagen (Ctrl+V)..." : "Type a message or paste an image (Ctrl+V)...";
-    const txtSend = isEs ? "Enviar" : "Send";
+    const txtConfig = this._t("configure");
+    const txtSelectModel = this._t("select_model");
+    const txtAssist = this._t("open_assist");
+    const txtQuickReload = this._t("quick_reload");
+    const txtReset = this._t("reset_conversation");
+    const txtRemoveImg = this._t("remove_image");
+    const txtAttached = this._t("image_attached");
+    const txtAttach = this._t("attach_image");
+    const txtPlaceholder = this._t("input_placeholder");
+    const txtSend = this._t("send");
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -743,20 +684,6 @@ class NexusMcpCard extends HTMLElement {
         .icon-btn:hover {
           background: var(--secondary-background-color, rgba(255, 255, 255, 0.08));
           color: var(--primary-text-color, #fff);
-        }
-        .icon-btn#btn-header-undo {
-          transition: all 0.25s ease;
-        }
-        .icon-btn#btn-header-undo.has-backup {
-          color: #ffb74d !important;
-          background: rgba(255, 152, 0, 0.18) !important;
-          border: 1px solid rgba(255, 152, 0, 0.55);
-          box-shadow: 0 0 10px rgba(255, 152, 0, 0.35);
-          animation: pulse-undo 2.2s infinite ease-in-out;
-        }
-        @keyframes pulse-undo {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 4px rgba(255, 152, 0, 0.2); }
-          50% { transform: scale(1.08); box-shadow: 0 0 12px rgba(255, 152, 0, 0.6); }
         }
         .messages-container {
           flex: 1;
@@ -910,10 +837,7 @@ class NexusMcpCard extends HTMLElement {
           gap: 8px;
         }
         .code-save-auto-btn,
-        .code-save-helper-btn,
-        .code-save-script-btn,
-        .code-save-scene-btn,
-        .code-save-card-btn {
+        .code-save-helper-btn {
           background: linear-gradient(135deg, #1976d2 0%, #0288d1 100%);
           border: none;
           color: #ffffff;
@@ -934,36 +858,18 @@ class NexusMcpCard extends HTMLElement {
         .code-save-helper-btn {
           background: linear-gradient(135deg, #7b1fa2 0%, #9c27b0 100%);
         }
-        .code-save-script-btn {
-          background: linear-gradient(135deg, #00796b 0%, #009688 100%);
-        }
-        .code-save-scene-btn {
-          background: linear-gradient(135deg, #e65100 0%, #f57c00 100%);
-        }
-        .code-save-card-btn {
-          background: linear-gradient(135deg, #00838f 0%, #00acc1 100%);
-        }
         .code-save-auto-btn:hover:not(:disabled),
-        .code-save-helper-btn:hover:not(:disabled),
-        .code-save-script-btn:hover:not(:disabled),
-        .code-save-scene-btn:hover:not(:disabled),
-        .code-save-card-btn:hover:not(:disabled) {
+        .code-save-helper-btn:hover:not(:disabled) {
           filter: brightness(1.15);
           transform: translateY(-1px);
           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
         }
         .code-save-auto-btn:active:not(:disabled),
-        .code-save-helper-btn:active:not(:disabled),
-        .code-save-script-btn:active:not(:disabled),
-        .code-save-scene-btn:active:not(:disabled),
-        .code-save-card-btn:active:not(:disabled) {
+        .code-save-helper-btn:active:not(:disabled) {
           transform: translateY(0);
         }
         .code-save-auto-btn ha-icon,
-        .code-save-helper-btn ha-icon,
-        .code-save-script-btn ha-icon,
-        .code-save-scene-btn ha-icon,
-        .code-save-card-btn ha-icon {
+        .code-save-helper-btn ha-icon {
           --mdc-icon-size: 20px;
           color: #ffca28;
           display: inline-flex;
@@ -973,146 +879,22 @@ class NexusMcpCard extends HTMLElement {
         .code-save-helper-btn ha-icon {
           color: #e1bee7;
         }
-        .code-save-script-btn ha-icon {
-          color: #b2dfdb;
-        }
-        .code-save-scene-btn ha-icon {
-          color: #ffe0b2;
-        }
-        .code-save-card-btn ha-icon {
-          color: #b2ebf2;
-        }
         .code-save-auto-btn.saved ha-icon,
         .code-save-auto-btn.error ha-icon,
         .code-save-helper-btn.saved ha-icon,
-        .code-save-helper-btn.error ha-icon,
-        .code-save-script-btn.saved ha-icon,
-        .code-save-script-btn.error ha-icon,
-        .code-save-scene-btn.saved ha-icon,
-        .code-save-scene-btn.error ha-icon,
-        .code-save-card-btn.saved ha-icon,
-        .code-save-card-btn.error ha-icon {
+        .code-save-helper-btn.error ha-icon {
           color: #ffffff;
         }
         .code-save-auto-btn.saved,
-        .code-save-helper-btn.saved,
-        .code-save-script-btn.saved,
-        .code-save-scene-btn.saved,
-        .code-save-card-btn.saved {
+        .code-save-helper-btn.saved {
           background: #2e7d32 !important;
           color: #ffffff !important;
           cursor: default;
         }
-        .code-action-btn.error {
+        .code-save-auto-btn.error,
+        .code-save-helper-btn.error {
           background: #c62828 !important;
           color: #ffffff !important;
-        }
-        .code-action-btn .btn-text {
-          white-space: normal;
-          line-height: 1.25;
-          max-height: 2.8em;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-        }
-        .code-revert-btn {
-          background: linear-gradient(135deg, #b71c1c 0%, #7f0000 100%);
-          border: 1px solid rgba(239, 83, 80, 0.4);
-          color: #ffffff;
-          cursor: pointer;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          font-size: 0.86rem;
-          font-weight: 600;
-          padding: 9px 14px;
-          border-radius: 8px;
-          transition: all 0.2s ease;
-          box-shadow: 0 2px 6px rgba(183, 28, 28, 0.35);
-          width: 100%;
-          box-sizing: border-box;
-          margin-top: 4px;
-        }
-        .code-revert-btn:hover:not(:disabled) {
-          background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-          border-color: #ef5350;
-          transform: translateY(-1px);
-          box-shadow: 0 4px 10px rgba(183, 28, 28, 0.5);
-        }
-        .code-revert-btn:active:not(:disabled) {
-          transform: translateY(0);
-        }
-        .code-revert-btn ha-icon {
-          --mdc-icon-size: 18px;
-          color: #ffcdd2;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .code-actions-group {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          width: 100%;
-        }
-        .code-action-btn {
-          border: none;
-          color: #ffffff;
-          cursor: pointer;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          font-size: 0.88rem;
-          font-weight: 600;
-          padding: 10px 16px;
-          border-radius: 8px;
-          transition: all 0.2s ease;
-          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .code-save-update-btn {
-          background: linear-gradient(135deg, #00838f 0%, #00acc1 100%);
-        }
-        .code-save-new-btn {
-          background: linear-gradient(135deg, #1976d2 0%, #0288d1 100%);
-        }
-        .code-action-btn:hover:not(:disabled) {
-          filter: brightness(1.15);
-          transform: translateY(-1px);
-          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-        }
-        .code-action-btn:active:not(:disabled) {
-          transform: translateY(0);
-        }
-        .code-action-btn ha-icon {
-          --mdc-icon-size: 20px;
-          color: #ffffff;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .code-success-banner {
-          background: rgba(46, 125, 50, 0.2);
-          border: 1px solid #4caf50;
-          color: #81c784;
-          padding: 10px 14px;
-          border-radius: 8px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 0.88rem;
-          font-weight: 600;
-          width: 100%;
-          box-sizing: border-box;
-        }
-        .code-success-banner ha-icon {
-          --mdc-icon-size: 20px;
-          color: #81c784;
         }
         .code-copy-btn {
           border: none;
@@ -1313,9 +1095,6 @@ class NexusMcpCard extends HTMLElement {
             <select class="agent-select" id="agent-select" title="${txtSelectModel}"></select>
           </div>
           <div class="header-actions">
-            <button class="icon-btn" id="btn-header-undo" title="${txtUndo}">
-              <ha-icon icon="mdi:undo-variant"></ha-icon>
-            </button>
             <div class="vision-badge" id="vision-badge"></div>
             <button class="icon-btn" id="btn-quick-reload" title="${txtQuickReload}">
               <ha-icon icon="mdi:lightning-bolt-outline"></ha-icon>
@@ -1333,7 +1112,7 @@ class NexusMcpCard extends HTMLElement {
 
         <div class="image-preview-bar" id="image-preview-bar">
           <div class="preview-box">
-            <img id="preview-img" src="" alt="Vista previa" />
+            <img id="preview-img" src="" alt="${this._t("image_preview_alt")}" />
             <button class="preview-remove-btn" id="btn-remove-image" title="${txtRemoveImg}">
               <ha-icon icon="mdi:close"></ha-icon>
             </button>
@@ -1518,123 +1297,6 @@ class NexusMcpCard extends HTMLElement {
         this._openConfiguration();
       };
     }
-
-    const headerUndoBtn = this.shadowRoot.getElementById("btn-header-undo");
-    if (headerUndoBtn) {
-      headerUndoBtn.onclick = () => {
-        this._revertLastBackup();
-      };
-    }
-    this._updateHeaderUndoState();
-  }
-
-  _updateHeaderUndoState() {
-    if (!this.shadowRoot) return;
-    const undoBtn = this.shadowRoot.getElementById("btn-header-undo");
-    if (!undoBtn) return;
-    const isEs = this._isSpanish();
-    const rawBackup = localStorage.getItem("nexus_last_backup");
-    if (rawBackup) {
-      undoBtn.disabled = false;
-      undoBtn.classList.add("has-backup");
-      undoBtn.title = isEs ? "↩️ Deshacer / Revertir último cambio realizado" : "↩️ Undo / Revert last change";
-      undoBtn.style.opacity = "1";
-      undoBtn.style.cursor = "pointer";
-      undoBtn.style.pointerEvents = "auto";
-    } else {
-      undoBtn.disabled = true;
-      undoBtn.classList.remove("has-backup");
-      undoBtn.title = isEs ? "Deshacer (inactivo: no hay cambios pendientes)" : "Undo (inactive: no pending changes)";
-      undoBtn.style.opacity = "0.35";
-      undoBtn.style.cursor = "not-allowed";
-      undoBtn.style.pointerEvents = "none";
-    }
-  }
-
-  async _revertLastBackup(sourceBtn = null) {
-    const isEs = this._isSpanish();
-    const rawBackup = localStorage.getItem("nexus_last_backup");
-    if (!rawBackup) {
-      alert(isEs ? "No hay ningún cambio previo guardado para revertir en esta sesión." : "No previous changes saved to revert in this session.");
-      return;
-    }
-
-    let textSpan = null;
-    let allGroupBtns = [];
-    if (sourceBtn) {
-      const btnGroup = sourceBtn.closest(".code-actions-group") || sourceBtn.parentNode;
-      allGroupBtns = btnGroup ? btnGroup.querySelectorAll(".code-action-btn") : [sourceBtn];
-      allGroupBtns.forEach((b) => (b.disabled = true));
-      textSpan = sourceBtn.querySelector(".btn-text");
-      if (textSpan) textSpan.textContent = isEs ? "Revirtiendo..." : "Reverting...";
-    }
-
-    try {
-      const backupObj = JSON.parse(rawBackup);
-      if (backupObj.type === "card" && backupObj.config) {
-        await this._hass.callWS({
-          type: "lovelace/config/save",
-          url_path: backupObj.urlPath || null,
-          config: backupObj.config,
-        });
-      } else if (backupObj.type === "helper" && backupObj.helperId) {
-        if (backupObj.prevAttributes) {
-          await this._hass.callWS({
-            type: `${backupObj.helperDomain}/update`,
-            [`${backupObj.helperDomain}_id`]: backupObj.helperId,
-            ...backupObj.prevAttributes,
-          });
-        } else {
-          await this._hass.callWS({
-            type: `${backupObj.helperDomain}/delete`,
-            [`${backupObj.helperDomain}_id`]: backupObj.helperId,
-          });
-        }
-      } else if (backupObj.type === "automation" && backupObj.autoId) {
-        if (backupObj.prevConfig) {
-          await this._hass.callApi("POST", `config/automation/config/${backupObj.autoId}`, backupObj.prevConfig);
-        } else {
-          await this._hass.callApi("DELETE", `config/automation/config/${backupObj.autoId}`);
-        }
-      } else if (backupObj.type === "script" && backupObj.scriptId) {
-        if (backupObj.prevConfig) {
-          await this._hass.callApi("POST", `config/script/config/${backupObj.scriptId}`, backupObj.prevConfig);
-        } else {
-          await this._hass.callApi("DELETE", `config/script/config/${backupObj.scriptId}`);
-        }
-      } else if (backupObj.type === "scene" && backupObj.sceneId) {
-        if (backupObj.prevConfig) {
-          await this._hass.callApi("POST", `config/scene/config/${backupObj.sceneId}`, backupObj.prevConfig);
-        } else {
-          await this._hass.callApi("DELETE", `config/scene/config/${backupObj.sceneId}`);
-        }
-      }
-
-      localStorage.removeItem("nexus_last_backup");
-      this._updateHeaderUndoState();
-
-      if (sourceBtn) {
-        const btnGroup = sourceBtn.closest(".code-actions-group") || sourceBtn.parentNode;
-        if (btnGroup) {
-          btnGroup.innerHTML = `
-            <div class="code-success-banner" style="background: rgba(33, 150, 243, 0.2); border-color: #2196f3; color: #64b5f6;">
-              <ha-icon icon="mdi:undo-variant"></ha-icon>
-              <span>${isEs ? "↩️ ¡Último cambio revertido y estado anterior restaurado con éxito!" : "↩️ Last change reverted and restored successfully!"}</span>
-            </div>
-          `;
-        }
-      } else {
-        alert(isEs ? "↩️ ¡Último cambio revertido y estado anterior restaurado con éxito!" : "↩️ Last change reverted and restored successfully!");
-      }
-    } catch (rErr) {
-      console.error("Nexus MCP Card: Revert failed:", rErr);
-      if (sourceBtn) {
-        allGroupBtns.forEach((b) => (b.disabled = false));
-        const errMsg = (rErr && (rErr.message || rErr.error)) || (isEs ? "Error al revertir" : "Error reverting");
-        if (textSpan) textSpan.textContent = errMsg;
-      }
-      alert((isEs ? "Error al revertir: " : "Error reverting: ") + ((rErr && (rErr.message || rErr.error)) || rErr));
-    }
   }
 
   async _handleQuickReload() {
@@ -1714,14 +1376,13 @@ class NexusMcpCard extends HTMLElement {
     if (!badge) return;
 
     const hasVision = this._agentHasVision(this._selectedAgent);
-    const isEs = this._isSpanish();
 
     badge.className = `vision-badge ${hasVision ? "has-vision" : "no-vision"}`;
     const iconName = hasVision ? "mdi:eye-outline" : "mdi:eye-off-outline";
-    const label = hasVision ? (isEs ? "Visión" : "Vision") : (isEs ? "Texto" : "Text");
+    const label = hasVision ? (this._t("badge_vision")) : (this._t("badge_text"));
     const title = hasVision
-      ? (isEs ? "Modelo con visión: admite análisis de imágenes" : "Vision model: supports image analysis")
-      : (isEs ? "Modelo solo de texto: no admite imágenes" : "Text-only model: does not support images");
+      ? (this._t("vision_model"))
+      : (this._t("text_model"));
 
     badge.title = title;
     badge.innerHTML = `
@@ -1735,10 +1396,9 @@ class NexusMcpCard extends HTMLElement {
     const select = this.shadowRoot.getElementById("agent-select");
     if (!select) return;
 
-    const isEs = this._isSpanish();
     const agents = this._getAvailableAgents();
     if (agents.length === 0) {
-      select.innerHTML = `<option value="">${isEs ? "Buscando IAs..." : "Searching for AIs..."}</option>`;
+      select.innerHTML = `<option value="">${this._t("searching_agents")}</option>`;
       return;
     }
 
@@ -1781,8 +1441,9 @@ class NexusMcpCard extends HTMLElement {
     // 5. Convert markdown inline code `code` to <code class="inline-code">
     text = text.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
 
-    // 6. Reinsert formatted code boxes and generate explicit dual-action buttons (Update vs Add)
-    const detectedResources = [];
+    // 6. Reinsert formatted code boxes (using split/join to safely preserve all code content without $ escaping issues)
+    const detectedAutomations = [];
+    const detectedHelpers = [];
     codeBlocks.forEach((block, i) => {
       const placeholder = `__NEXUS_CODE_BLOCK_${i}__`;
       const cleanCode = block.code.trim();
@@ -1791,58 +1452,27 @@ class NexusMcpCard extends HTMLElement {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
       const langLabel = block.lang || "yaml";
-      const isEs = this._isSpanish();
-      const copyLabel = isEs ? "Copiar código" : "Copy code";
+      const copyLabel = this._t("copy_code");
       const dataCode = encodeURIComponent(cleanCode);
 
       const normLang = (langLabel || "").toLowerCase();
       const isYaml = !normLang || normLang === "yaml" || normLang === "yml" || normLang === "ha" || normLang === "homeassistant";
-
-      const CARD_TYPES = [
-        "tile", "entities", "entity", "glance", "button", "gauge", "markdown",
-        "thermostat", "weather-forecast", "light", "alarm-panel", "picture",
-        "picture-elements", "picture-entity", "picture-glance", "history-graph",
-        "statistics-graph", "logbook", "media-control", "map", "iframe",
-        "grid", "vertical-stack", "horizontal-stack", "area", "sensor"
-      ];
-      const isCard = isYaml && (
-        CARD_TYPES.some((ct) => cleanCode.includes(`type: ${ct}`) || cleanCode.includes(`type: '${ct}'`) || cleanCode.includes(`type: "${ct}"`)) ||
-        cleanCode.includes("type: custom:") ||
-        cleanCode.includes("-card") ||
-        cleanCode.includes("chips:") ||
-        (cleanCode.includes("type:") && !cleanCode.includes("sequence:") && (cleanCode.includes("entity:") || cleanCode.includes("entities:") || cleanCode.includes("cards:") || cleanCode.includes("card:")))
-      );
-
       const hasTrigger = cleanCode.includes("trigger:") || cleanCode.includes("triggers:") || cleanCode.includes("platform:");
       const hasAction = cleanCode.includes("action:") || cleanCode.includes("actions:") || cleanCode.includes("service:");
-      const isAutomation = isYaml && !isCard && (cleanCode.includes("automation:") || (hasTrigger && hasAction));
-
-      const isScript = isYaml && !isCard && !isAutomation && (
-        cleanCode.includes("sequence:") || cleanCode.includes("script:") || (hasAction && !hasTrigger)
-      );
-
-      const isScene = isYaml && !isCard && !isAutomation && !isScript && (
-        cleanCode.includes("scene:") || (cleanCode.includes("entities:") && !hasTrigger && !cleanCode.includes("sequence:"))
-      );
+      const isAutomation = isYaml && hasTrigger && hasAction;
 
       const HELPER_DOMAINS = [
         "input_boolean", "input_number", "input_select", "input_text",
         "input_datetime", "input_button", "counter", "timer", "schedule"
       ];
-      const isHelper = isYaml && !isCard && !isAutomation && !isScript && !isScene && HELPER_DOMAINS.some((hd) => {
-        const re = new RegExp(`(?:^|\\n)[ \\t]{0,2}(?:${hd}:|(?:type|domain|platform|helper|helper_type):\\s*['"]?${hd}['"]?)`, "i");
-        return re.test(cleanCode) || cleanCode.includes(`${hd}:`);
-      });
+      const isHelper = isYaml && !isAutomation && HELPER_DOMAINS.some((hd) =>
+        cleanCode.includes(`${hd}:`) || cleanCode.includes(`type: ${hd}`) || cleanCode.includes(`domain: ${hd}`)
+      );
 
-      let resType = null;
-      if (isCard) resType = "card";
-      else if (isHelper) resType = "helper";
-      else if (isAutomation) resType = "automation";
-      else if (isScript) resType = "script";
-      else if (isScene) resType = "scene";
-
-      if (resType) {
-        detectedResources.push({ type: resType, code: cleanCode });
+      if (isAutomation) {
+        detectedAutomations.push(cleanCode);
+      } else if (isHelper) {
+        detectedHelpers.push(cleanCode);
       }
 
       const boxHtml = `
@@ -1862,60 +1492,30 @@ class NexusMcpCard extends HTMLElement {
       text = text.split(placeholder).join(boxHtml);
     });
 
-    if (detectedResources.length > 0) {
-      const isEs = this._isSpanish();
+    if (detectedAutomations.length > 0 || detectedHelpers.length > 0) {
       let footerHtml = `<div class="bubble-automation-footer">`;
-      detectedResources.forEach((resItem, idx) => {
-        const itemDataCode = encodeURIComponent(resItem.code);
-        const rType = resItem.type;
-        const prefix = detectedResources.length > 1 ? ` #${idx + 1}` : "";
-
-        let updateLabel = "";
-        let newLabel = "";
-        let iconName = "mdi:view-dashboard-outline";
-
-        if (rType === "card") {
-          iconName = "mdi:view-dashboard-outline";
-          updateLabel = isEs ? `🔄 Actualizar Tarjeta Existente${prefix} en Dashboard` : `🔄 Update Existing Card${prefix} in Dashboard`;
-          newLabel = isEs ? `➕ Añadir como Nueva Tarjeta${prefix} al Dashboard` : `➕ Add as New Card${prefix} to Dashboard`;
-        } else if (rType === "helper") {
-          iconName = "mdi:puzzle-plus-outline";
-          updateLabel = isEs ? `🔄 Actualizar Ayudante Existente${prefix} en Home Assistant` : `🔄 Update Existing Helper${prefix} in Home Assistant`;
-          newLabel = isEs ? `➕ Crear como Nuevo Ayudante${prefix} en Home Assistant` : `➕ Create as New Helper${prefix} in Home Assistant`;
-        } else if (rType === "automation") {
-          iconName = "mdi:lightning-bolt";
-          updateLabel = isEs ? `🔄 Actualizar Automatización Existente${prefix} en Home Assistant` : `🔄 Update Existing Automation${prefix} in Home Assistant`;
-          newLabel = isEs ? `➕ Crear como Nueva Automatización${prefix} en Home Assistant` : `➕ Create as New Automation${prefix} in Home Assistant`;
-        } else if (rType === "script") {
-          iconName = "mdi:script-text-play-outline";
-          updateLabel = isEs ? `🔄 Actualizar Script Existente${prefix} en Home Assistant` : `🔄 Update Existing Script${prefix} in Home Assistant`;
-          newLabel = isEs ? `➕ Crear como Nuevo Script${prefix} en Home Assistant` : `➕ Create as New Script${prefix} in Home Assistant`;
-        } else if (rType === "scene") {
-          iconName = "mdi:palette-outline";
-          updateLabel = isEs ? `🔄 Actualizar Escena Existente${prefix} en Home Assistant` : `🔄 Update Existing Scene${prefix} in Home Assistant`;
-          newLabel = isEs ? `➕ Crear como Nueva Escena${prefix} en Home Assistant` : `➕ Create as New Scene${prefix} in Home Assistant`;
-        }
-
-        const exists = this._checkResourceExists(rType, resItem.code);
-
+      detectedAutomations.forEach((autoCode, idx) => {
+        const autoDataCode = encodeURIComponent(autoCode);
+        const btnLabel = detectedAutomations.length > 1
+          ? (this._t("create_automation_n", { n: idx + 1 }))
+          : (this._t("create_automation"));
         footerHtml += `
-          <div class="code-actions-group" data-code="${itemDataCode}" data-resource="${rType}">
-            ${exists ? `
-              <button class="code-action-btn code-save-update-btn" data-code="${itemDataCode}" data-resource="${rType}" data-mode="update" title="${updateLabel}">
-                <ha-icon icon="${iconName}"></ha-icon>
-                <span class="btn-text">${updateLabel}</span>
-              </button>
-              <button class="code-action-btn code-save-new-btn secondary-btn" data-code="${itemDataCode}" data-resource="${rType}" data-mode="add" title="${newLabel}">
-                <ha-icon icon="mdi:content-copy"></ha-icon>
-                <span class="btn-text">${isEs ? "➕ Crear como Duplicado" : "➕ Create Duplicate"}</span>
-              </button>
-            ` : `
-              <button class="code-action-btn code-save-new-btn" data-code="${itemDataCode}" data-resource="${rType}" data-mode="add" title="${newLabel}">
-                <ha-icon icon="mdi:plus-circle-outline"></ha-icon>
-                <span class="btn-text">${newLabel}</span>
-              </button>
-            `}
-          </div>
+          <button class="code-save-auto-btn" data-code="${autoDataCode}" title="${btnLabel}">
+            <ha-icon icon="mdi:lightning-bolt"></ha-icon>
+            <span class="btn-text">${btnLabel}</span>
+          </button>
+        `;
+      });
+      detectedHelpers.forEach((helperCode, idx) => {
+        const helperDataCode = encodeURIComponent(helperCode);
+        const btnLabel = detectedHelpers.length > 1
+          ? (this._t("create_helper_n", { n: idx + 1 }))
+          : (this._t("create_helper"));
+        footerHtml += `
+          <button class="code-save-helper-btn" data-code="${helperDataCode}" title="${btnLabel}">
+            <ha-icon icon="mdi:puzzle-plus-outline"></ha-icon>
+            <span class="btn-text">${btnLabel}</span>
+          </button>
         `;
       });
       footerHtml += `</div>`;
@@ -1930,14 +1530,13 @@ class NexusMcpCard extends HTMLElement {
     const container = this.shadowRoot.getElementById("messages-container");
     if (!container) return;
 
-    const isEs = this._isSpanish();
 
     if (this._messages.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <ha-icon icon="mdi:chat-outline"></ha-icon>
-          <div>${isEs ? "Sin mensajes con esta IA." : "No messages with this AI yet."}</div>
-          <small>${isEs ? "Escribe abajo, pega una imagen (Ctrl+V) o pulsa el micrófono." : "Type below, paste an image (Ctrl+V), or press the microphone."}</small>
+          <div>${this._t("empty_title")}</div>
+          <small>${this._t("empty_hint")}</small>
         </div>
       `;
       return;
@@ -1946,12 +1545,12 @@ class NexusMcpCard extends HTMLElement {
     let html = "";
     this._messages.forEach((msg, idx) => {
       const isUser = msg.role === "user";
-      const label = isUser ? (isEs ? "🧑 Tú" : "🧑 You") : "🤖 " + escapeHtml(msg.agent_name || (isEs ? "IA" : "AI"));
+      const label = isUser ? (this._t("label_user")) : "🤖 " + escapeHtml(msg.agent_name || (this._t("label_ai")));
       const formattedContent = this._formatContent(msg.content || "");
       const imageHtml = msg.image
-        ? `<img class="bubble-image" src="${msg.image}" alt="${isEs ? "Imagen adjunta" : "Attached image"}" />`
+        ? `<img class="bubble-image" src="${msg.image}" alt="${this._t("image_alt")}" />`
         : "";
-      const copyTitle = isEs ? "Copiar texto al portapapeles" : "Copy text to clipboard";
+      const copyTitle = this._t("copy_text");
 
       html += `
         <div class="message-bubble ${isUser ? "user" : "assistant"}">
@@ -2011,631 +1610,81 @@ class NexusMcpCard extends HTMLElement {
       };
     });
 
-    // Helper to merge Lovelace card properties non-destructively
-    function mergeCardProps(existing, incoming) {
-      if (!existing || typeof existing !== "object") return incoming;
-      if (existing.type !== incoming.type) {
-        const result = { ...incoming };
-        if (existing.layout_options && !incoming.layout_options) result.layout_options = existing.layout_options;
-        if (existing.grid_options && !incoming.grid_options) result.grid_options = existing.grid_options;
-        if (existing.visibility && !incoming.visibility) result.visibility = existing.visibility;
-        if (existing.view_layout && !incoming.view_layout) result.view_layout = existing.view_layout;
-        return result;
-      }
-      const merged = { ...existing, ...incoming };
-      if (existing.card_mod && !incoming.card_mod) merged.card_mod = existing.card_mod;
-      if (existing.layout_options && !incoming.layout_options) merged.layout_options = existing.layout_options;
-      if (existing.grid_options && !incoming.grid_options) merged.grid_options = existing.grid_options;
-      if (existing.visibility && !incoming.visibility) merged.visibility = existing.visibility;
-      if (existing.hold_action && !incoming.hold_action) merged.hold_action = existing.hold_action;
-      if (existing.double_tap_action && !incoming.double_tap_action) merged.double_tap_action = existing.double_tap_action;
-      return merged;
-    }
-
-    // Unified click handler for all code action buttons (Update vs Add vs Revert)
-    const actionButtons = container.querySelectorAll(".code-action-btn");
-    actionButtons.forEach((btn) => {
+    // Attach create automation click events
+    const autoButtons = container.querySelectorAll(".code-save-auto-btn");
+    autoButtons.forEach((btn) => {
       btn.onclick = async (e) => {
         e.stopPropagation();
         const rawCode = decodeURIComponent(btn.getAttribute("data-code") || "");
-        const mode = btn.getAttribute("data-mode") || "add"; // "update", "add", or "revert"
-        const isEs = this._isSpanish();
-
-        const btnGroup = btn.closest(".code-actions-group") || btn.parentNode;
-        const allGroupBtns = btnGroup.querySelectorAll(".code-action-btn");
-
-        if (mode === "revert") {
-          await this._revertLastBackup(btn);
-          return;
-        }
-
         if (!rawCode) return;
-        allGroupBtns.forEach((b) => (b.disabled = true));
 
+        btn.disabled = true;
         const textSpan = btn.querySelector(".btn-text");
-        if (textSpan) {
-          textSpan.textContent = isEs
-            ? (mode === "update" ? "Actualizando..." : "Creando...")
-            : (mode === "update" ? "Updating..." : "Creating...");
-        }
+        if (textSpan) textSpan.textContent = this._t("creating");
 
         try {
           const res = await this._hass.callWS({
             type: "nexus_mcp/yaml_to_json",
             yaml: rawCode,
-            mode: mode,
-            allow_update: mode === "update",
           });
 
           if (!res || !res.data) {
-            throw new Error(isEs ? "Formato YAML no reconocido" : "Unrecognized YAML format");
+            throw new Error(this._t("invalid_automation"));
           }
 
-          const resType = res.resource_type || (
-            res.is_card ? "card" :
-            res.is_helper ? "helper" :
-            res.is_script ? "script" :
-            res.is_scene ? "scene" : "automation"
-          );
+          const payload = res.data;
+          const autoId = payload.id || `nexus_${Date.now()}`;
+          payload.id = autoId;
 
-          let okMsg = "";
-          let undoLabel = "";
-          let undoCallback = null;
+          await this._hass.callApi("POST", `config/automation/config/${autoId}`, payload);
 
-          if (resType === "card") {
-            const newCard = res.data;
-            const pathname = window.location.pathname || "";
-            const pathParts = pathname.split("/").filter(Boolean);
-            let urlPath = null;
-            if (pathParts.length > 0 && pathParts[0] !== "lovelace") {
-              urlPath = pathParts[0];
-            }
-
-            let configRes = null;
-            try {
-              configRes = await this._hass.callWS({
-                type: "lovelace/config",
-                url_path: urlPath,
-              });
-            } catch (_) {}
-
-            // Auto-fallback: if views empty, query 'mi-casa'
-            if (!configRes || !Array.isArray(configRes.views) || configRes.views.length === 0) {
-              try {
-                const miCasaRes = await this._hass.callWS({
-                  type: "lovelace/config",
-                  url_path: "mi-casa",
-                });
-                if (miCasaRes && Array.isArray(miCasaRes.views) && miCasaRes.views.length > 0) {
-                  configRes = miCasaRes;
-                  urlPath = "mi-casa";
-                }
-              } catch (_) {}
-            }
-
-            if (!configRes || !Array.isArray(configRes.views) || configRes.views.length === 0) {
-              throw new Error(isEs ? "No se pudo leer la configuración del dashboard" : "Could not load dashboard config");
-            }
-
-            const backupDashboardConfig = JSON.parse(JSON.stringify(configRes));
-            localStorage.setItem("nexus_last_backup", JSON.stringify({
-              type: "card",
-              urlPath: urlPath,
-              config: backupDashboardConfig,
-              timestamp: Date.now()
-            }));
-            this._updateHeaderUndoState();
-
-            const views = configRes.views;
-            let targetView = views[0];
-            const currentViewPath = pathParts.length > 1 ? pathParts[1] : "";
-            if (currentViewPath) {
-              const matched = views.find(
-                (v, idx) => v.path === currentViewPath || String(idx) === currentViewPath
-              );
-              if (matched) targetView = matched;
-            }
-
-            let cardUpdated = false;
-            const isExplicitUpdate = mode === "update";
-
-            // Recursive entity extractor
-            function extractEntities(obj) {
-              const ents = new Set();
-              function scan(val) {
-                if (!val) return;
-                if (typeof val === "string") {
-                  const trimmed = val.trim();
-                  if (/^[a-z0-9_]+\.[a-z0-9_]+$/i.test(trimmed)) {
-                    ents.add(trimmed.toLowerCase());
-                    ents.add(trimmed.toLowerCase().replace(/_local$/, ""));
-                  }
-                } else if (Array.isArray(val)) {
-                  val.forEach(scan);
-                } else if (typeof val === "object") {
-                  for (const k in val) {
-                    scan(val[k]);
-                  }
-                }
-              }
-              scan(obj);
-              return ents;
-            }
-
-            const newCardEntities = extractEntities(newCard);
-            const newCardId = newCard.id || newCard.card_id;
-            const newCardName = (newCard.title || newCard.name || "").trim().toLowerCase();
-
-            // Extract keywords from newCard names or entities
-            const newKeywords = [];
-            if (newCardName) {
-              newCardName.split(/\s+/).forEach((w) => {
-                if (w.length >= 4) newKeywords.push(w);
-              });
-            }
-            newCardEntities.forEach((e) => {
-              const part = e.split(".")[1] || "";
-              part.split("_").forEach((w) => {
-                if (w.length >= 4) newKeywords.push(w);
-              });
-            });
-
-            function matches(c) {
-              if (!c || typeof c !== "object") return false;
-              if (newCardId && (c.id === newCardId || c.card_id === newCardId)) return true;
-
-              // Check entities
-              const cEntities = extractEntities(c);
-              for (const e of newCardEntities) {
-                if (cEntities.has(e)) return true;
-              }
-
-              // Check entity in JSON string dump
-              const cDump = JSON.stringify(c).toLowerCase();
-              for (const e of newCardEntities) {
-                if (cDump.includes(e)) return true;
-              }
-
-              // Check name / title match
-              const cName = (c.title || c.name || "").trim().toLowerCase();
-              if (newCardName && cName) {
-                if (newCardName === cName) return true;
-                if (newCardName.includes(cName) || cName.includes(newCardName)) return true;
-              }
-
-              // Check keyword overlap (e.g. "oukitel")
-              for (const kw of newKeywords) {
-                if (kw && cDump.includes(kw)) return true;
-              }
-
-              // Same type fallback if card content mentions the entity
-              if (newCard.type && c.type === newCard.type && newCardEntities.size > 0) {
-                for (const e of newCardEntities) {
-                  if (cDump.includes(e)) return true;
-                }
-              }
-
-              return false;
-            }
-
-            const insertAtBeginning = /principio|inicio|arriba|primera|top|start/i.test(rawCode) ||
-              (this._messages && this._messages.length > 0 && /principio|inicio|arriba|primera|top|start/i.test(this._messages[this._messages.length - 2]?.content || ""));
-
-            if (isExplicitUpdate) {
-              // 1. Search in targetView
-              if (Array.isArray(targetView.sections)) {
-                for (const sec of targetView.sections) {
-                  if (Array.isArray(sec.cards)) {
-                    const matchIdx = sec.cards.findIndex(matches);
-                    if (matchIdx !== -1) {
-                      sec.cards[matchIdx] = mergeCardProps(sec.cards[matchIdx], newCard);
-                      cardUpdated = true;
-                      sec.cards = sec.cards.filter((sc, idx) => idx === matchIdx || !matches(sc));
-                      break;
-                    }
-                  }
-                }
-              }
-              if (!cardUpdated && Array.isArray(targetView.cards)) {
-                const matchIdx = targetView.cards.findIndex(matches);
-                if (matchIdx !== -1) {
-                  targetView.cards[matchIdx] = mergeCardProps(targetView.cards[matchIdx], newCard);
-                  cardUpdated = true;
-                  targetView.cards = targetView.cards.filter((tc, idx) => idx === matchIdx || !matches(tc));
-                }
-              }
-
-              // 2. If not found in targetView, search across ALL views in dashboard
-              if (!cardUpdated) {
-                for (const v of views) {
-                  if (Array.isArray(v.sections)) {
-                    for (const sec of v.sections) {
-                      if (Array.isArray(sec.cards)) {
-                        const matchIdx = sec.cards.findIndex(matches);
-                        if (matchIdx !== -1) {
-                          sec.cards[matchIdx] = mergeCardProps(sec.cards[matchIdx], newCard);
-                          cardUpdated = true;
-                          sec.cards = sec.cards.filter((sc, idx) => idx === matchIdx || !matches(sc));
-                          break;
-                        }
-                      }
-                    }
-                  }
-                  if (cardUpdated) break;
-                  if (Array.isArray(v.cards)) {
-                    const matchIdx = v.cards.findIndex(matches);
-                    if (matchIdx !== -1) {
-                      v.cards[matchIdx] = mergeCardProps(v.cards[matchIdx], newCard);
-                      cardUpdated = true;
-                      v.cards = v.cards.filter((tc, idx) => idx === matchIdx || !matches(tc));
-                      break;
-                    }
-                  }
-                }
-              }
-            }
-
-            // If not found as update, or mode is add
-            if (!cardUpdated) {
-              if (Array.isArray(targetView.sections) && targetView.sections.length > 0) {
-                const targetSec = targetView.sections.find((s) => Array.isArray(s.cards)) || targetView.sections[0];
-                targetSec.cards = targetSec.cards || [];
-                if (insertAtBeginning) {
-                  targetSec.cards.unshift(newCard);
-                } else {
-                  targetSec.cards.push(newCard);
-                }
-              } else {
-                targetView.cards = targetView.cards || [];
-                if (insertAtBeginning) {
-                  targetView.cards.unshift(newCard);
-                } else {
-                  targetView.cards.push(newCard);
-                }
-              }
-            }
-
-            await this._hass.callWS({
-              type: "lovelace/config/save",
-              url_path: urlPath,
-              config: configRes,
-            });
-
-            okMsg = cardUpdated
-              ? (isEs ? "¡Tarjeta modificada y actualizada con éxito en el Dashboard!" : "Card safely modified and updated in Dashboard!")
-              : (insertAtBeginning
-                  ? (isEs ? "¡Tarjeta insertada al principio del Dashboard!" : "Card added at top of Dashboard!")
-                  : (isEs ? "¡Nueva tarjeta añadida al Dashboard!" : "New card added to Dashboard!"));
-
-            undoLabel = isEs ? "↩️ Deshacer cambios en el Dashboard" : "↩️ Undo Dashboard changes";
-            undoCallback = async () => {
-              await this._hass.callWS({
-                type: "lovelace/config/save",
-                url_path: urlPath,
-                config: backupDashboardConfig,
-              });
-              localStorage.removeItem("nexus_last_backup");
-              this._updateHeaderUndoState();
-            };
-
-          } else if (resType === "helper") {
-            const helperId = res.helper_id;
-            const entityId = helperId ? `${res.helper_domain}.${helperId}` : null;
-            const existingState = entityId && this._hass?.states?.[entityId];
-            const prevAttributes = existingState ? { ...existingState.attributes } : null;
-
-            localStorage.setItem("nexus_last_backup", JSON.stringify({
-              type: "helper",
-              helperDomain: res.helper_domain,
-              helperId: helperId,
-              prevAttributes: prevAttributes,
-              timestamp: Date.now()
-            }));
-            this._updateHeaderUndoState();
-
-            if (mode === "add") {
-              const createPayload = { ...res.data };
-              delete createPayload[`${res.helper_domain}_id`];
-              delete createPayload.id;
-              delete createPayload.helper_id;
-
-              const createRes = await this._hass.callWS({
-                type: `${res.helper_domain}/create`,
-                ...createPayload,
-              });
-              const createdId = createRes?.id || createRes?.[`${res.helper_domain}_id`] || helperId;
-
-              this._lastCreatedEntities = this._lastCreatedEntities || [];
-              this._lastCreatedEntities.push({
-                domain: res.helper_domain,
-                id: createdId,
-                name: res.data?.name || "",
-                entityId: `${res.helper_domain}.${createdId}`
-              });
-
-              okMsg = isEs ? "¡Ayudante creado en Home Assistant!" : "Helper active in Home Assistant!";
-              undoLabel = isEs ? "↩️ Deshacer y eliminar Ayudante creado" : "↩️ Undo and delete created Helper";
-              undoCallback = async () => {
-                if (createdId) {
-                  await this._hass.callWS({
-                    type: `${res.helper_domain}/delete`,
-                    [`${res.helper_domain}_id`]: createdId,
-                  });
-                }
-                localStorage.removeItem("nexus_last_backup");
-                this._updateHeaderUndoState();
-              };
-            } else {
-              // mode === "update"
-              let targetId = helperId;
-              try {
-                const listItems = await this._hass.callWS({ type: `${res.helper_domain}/list` });
-                if (Array.isArray(listItems) && listItems.length > 0) {
-                  const normDataName = this._normalizeString(res.data?.name);
-                  const normHelperId = this._normalizeString(helperId);
-                  const match = listItems.find(
-                    (it) => it.id === helperId ||
-                            (normHelperId && this._normalizeString(it.id) === normHelperId) ||
-                            (normDataName && this._normalizeString(it.name) === normDataName) ||
-                            (normDataName && this._normalizeString(it.id) === normDataName)
-                  );
-                  if (match) targetId = match.id;
-                }
-              } catch (_) {}
-
-              if (!targetId && !existingState) {
-                // If it doesn't exist to update, create it!
-                const createPayload = { ...res.data };
-                delete createPayload[`${res.helper_domain}_id`];
-                delete createPayload.id;
-                delete createPayload.helper_id;
-
-                const createRes = await this._hass.callWS({
-                  type: `${res.helper_domain}/create`,
-                  ...createPayload,
-                });
-                const createdId = createRes?.id || helperId;
-
-                okMsg = isEs ? "¡Ayudante creado en Home Assistant!" : "Helper active in Home Assistant!";
-                undoLabel = isEs ? "↩️ Deshacer y eliminar Ayudante creado" : "↩️ Undo and delete created Helper";
-                undoCallback = async () => {
-                  if (createdId) {
-                    await this._hass.callWS({
-                      type: `${res.helper_domain}/delete`,
-                      [`${res.helper_domain}_id`]: createdId,
-                    });
-                  }
-                  localStorage.removeItem("nexus_last_backup");
-                  this._updateHeaderUndoState();
-                };
-              } else {
-                const mergedPayload = {
-                  ...(prevAttributes ? {
-                    name: prevAttributes.friendly_name,
-                    icon: prevAttributes.icon,
-                    min: prevAttributes.min,
-                    max: prevAttributes.max,
-                    step: prevAttributes.step,
-                    options: prevAttributes.options,
-                    unit_of_measurement: prevAttributes.unit_of_measurement,
-                    mode: prevAttributes.mode,
-                  } : {}),
-                  ...res.data,
-                };
-                delete mergedPayload[`${res.helper_domain}_id`];
-                delete mergedPayload.id;
-                delete mergedPayload.helper_id;
-
-                await this._hass.callWS({
-                  type: `${res.helper_domain}/update`,
-                  [`${res.helper_domain}_id`]: targetId,
-                  ...mergedPayload,
-                });
-
-                okMsg = isEs ? "¡Ayudante actualizado con respaldo!" : "Helper safely updated!";
-                undoLabel = isEs ? "↩️ Deshacer cambios en el Ayudante" : "↩️ Undo Helper changes";
-                undoCallback = async () => {
-                  if (prevAttributes) {
-                    await this._hass.callWS({
-                      type: `${res.helper_domain}/update`,
-                      [`${res.helper_domain}_id`]: targetId,
-                      name: prevAttributes.friendly_name,
-                      icon: prevAttributes.icon,
-                      min: prevAttributes.min,
-                      max: prevAttributes.max,
-                      step: prevAttributes.step,
-                      options: prevAttributes.options,
-                      unit_of_measurement: prevAttributes.unit_of_measurement,
-                      mode: prevAttributes.mode,
-                    });
-                  }
-                  localStorage.removeItem("nexus_last_backup");
-                  this._updateHeaderUndoState();
-                };
-              }
-            }
-
-          } else if (resType === "automation") {
-            let payload = res.data;
-            if (payload && payload.automation) {
-              if (Array.isArray(payload.automation) && payload.automation.length > 0) {
-                payload = { ...payload.automation[0] };
-              } else if (typeof payload.automation === "object") {
-                payload = { ...payload.automation };
-              }
-            }
-            const autoId = res.automation_id || payload.id || `nexus_${Date.now()}`;
-            payload.id = autoId;
-
-            let prevAutoConfig = null;
-            let isExisting = false;
-            try {
-              prevAutoConfig = await this._hass.callApi("GET", `config/automation/config/${autoId}`);
-              isExisting = !!prevAutoConfig;
-            } catch (_) {
-              isExisting = false;
-            }
-
-            localStorage.setItem("nexus_last_backup", JSON.stringify({
-              type: "automation",
-              autoId: autoId,
-              prevConfig: prevAutoConfig,
-              timestamp: Date.now()
-            }));
-            this._updateHeaderUndoState();
-
-            if ((mode === "update" || isExisting) && prevAutoConfig && typeof prevAutoConfig === "object") {
-              Object.keys(prevAutoConfig).forEach((k) => {
-                if (payload[k] === undefined) {
-                  payload[k] = prevAutoConfig[k];
-                }
-              });
-            }
-
-            await this._hass.callApi("POST", `config/automation/config/${autoId}`, payload);
-
-            okMsg = (mode === "update" || isExisting)
-              ? (isEs ? "¡Automatización actualizada con respaldo!" : "Automation safely updated!")
-              : (isEs ? "¡Automatización creada y activa!" : "Automation active!");
-
-            undoLabel = isEs ? "↩️ Deshacer cambios en la Automatización" : "↩️ Undo Automation changes";
-            undoCallback = async () => {
-              if (isExisting && prevAutoConfig) {
-                await this._hass.callApi("POST", `config/automation/config/${autoId}`, prevAutoConfig);
-              } else {
-                await this._hass.callApi("DELETE", `config/automation/config/${autoId}`);
-              }
-              localStorage.removeItem("nexus_last_backup");
-              this._updateHeaderUndoState();
-            };
-
-          } else if (resType === "script") {
-            const scriptId = res.script_id || `nexus_script_${Date.now()}`;
-            let prevScriptConfig = null;
-            let isExistingScript = false;
-            try {
-              prevScriptConfig = await this._hass.callApi("GET", `config/script/config/${scriptId}`);
-              isExistingScript = !!prevScriptConfig;
-            } catch (_) {}
-
-            localStorage.setItem("nexus_last_backup", JSON.stringify({
-              type: "script",
-              scriptId: scriptId,
-              prevConfig: prevScriptConfig,
-              timestamp: Date.now()
-            }));
-            this._updateHeaderUndoState();
-
-            if ((mode === "update" || isExistingScript) && prevScriptConfig && typeof prevScriptConfig === "object") {
-              Object.keys(prevScriptConfig).forEach((k) => {
-                if (res.data[k] === undefined) {
-                  res.data[k] = prevScriptConfig[k];
-                }
-              });
-            }
-
-            await this._hass.callApi("POST", `config/script/config/${scriptId}`, res.data);
-
-            okMsg = (mode === "update" || isExistingScript)
-              ? (isEs ? "¡Script actualizado con respaldo!" : "Script safely updated!")
-              : (isEs ? "¡Script creado y activo!" : "Script active!");
-
-            undoLabel = isEs ? "↩️ Deshacer cambios en el Script" : "↩️ Undo Script changes";
-            undoCallback = async () => {
-              if (isExistingScript && prevScriptConfig) {
-                await this._hass.callApi("POST", `config/script/config/${scriptId}`, prevScriptConfig);
-              } else {
-                await this._hass.callApi("DELETE", `config/script/config/${scriptId}`);
-              }
-              localStorage.removeItem("nexus_last_backup");
-              this._updateHeaderUndoState();
-            };
-
-          } else if (resType === "scene") {
-            const sceneId = res.scene_id || `nexus_scene_${Date.now()}`;
-            let prevSceneConfig = null;
-            let isExistingScene = false;
-            try {
-              prevSceneConfig = await this._hass.callApi("GET", `config/scene/config/${sceneId}`);
-              isExistingScene = !!prevSceneConfig;
-            } catch (_) {}
-
-            localStorage.setItem("nexus_last_backup", JSON.stringify({
-              type: "scene",
-              sceneId: sceneId,
-              prevConfig: prevSceneConfig,
-              timestamp: Date.now()
-            }));
-            this._updateHeaderUndoState();
-
-            if ((mode === "update" || isExistingScene) && prevSceneConfig && typeof prevSceneConfig === "object") {
-              Object.keys(prevSceneConfig).forEach((k) => {
-                if (res.data[k] === undefined) {
-                  res.data[k] = prevSceneConfig[k];
-                }
-              });
-            }
-
-            await this._hass.callApi("POST", `config/scene/config/${sceneId}`, res.data);
-
-            okMsg = (mode === "update" || isExistingScene)
-              ? (isEs ? "¡Escena actualizada con respaldo!" : "Scene safely updated!")
-              : (isEs ? "¡Escena creada en Home Assistant!" : "Scene active in Home Assistant!");
-
-            undoLabel = isEs ? "↩️ Deshacer cambios en la Escena" : "↩️ Undo Scene changes";
-            undoCallback = async () => {
-              if (isExistingScene && prevSceneConfig) {
-                await this._hass.callApi("POST", `config/scene/config/${sceneId}`, prevSceneConfig);
-              } else {
-                await this._hass.callApi("DELETE", `config/scene/config/${sceneId}`);
-              }
-              localStorage.removeItem("nexus_last_backup");
-              this._updateHeaderUndoState();
-            };
-          }
-
-          // Replace the button group with the confirmation banner and Undo button
-          btnGroup.innerHTML = `
-            <div class="code-success-banner">
-              <ha-icon icon="mdi:check-circle"></ha-icon>
-              <span>${escapeHtml(okMsg)}</span>
-            </div>
-            <button class="code-revert-btn" title="${escapeHtml(undoLabel)}">
-              <ha-icon icon="mdi:undo-variant"></ha-icon>
-              <span class="btn-text">${escapeHtml(undoLabel)}</span>
-            </button>
-          `;
-
-          const undoBtn = btnGroup.querySelector(".code-revert-btn");
-          if (undoBtn && undoCallback) {
-            undoBtn.onclick = async (ue) => {
-              ue.stopPropagation();
-              undoBtn.disabled = true;
-              const uText = undoBtn.querySelector(".btn-text");
-              if (uText) uText.textContent = isEs ? "Restaurando..." : "Restoring...";
-              try {
-                await undoCallback();
-                btnGroup.innerHTML = `
-                  <div class="code-success-banner" style="background: rgba(33, 150, 243, 0.2); border-color: #2196f3; color: #64b5f6;">
-                    <ha-icon icon="mdi:undo-variant"></ha-icon>
-                    <span>${isEs ? "↩️ Estado anterior restaurado con éxito" : "↩️ Restored to previous state"}</span>
-                  </div>
-                `;
-              } catch (uErr) {
-                console.error("Nexus MCP Card: Undo failed:", uErr);
-                undoBtn.disabled = false;
-                const errMsg = (uErr && (uErr.message || uErr.error)) || (isEs ? "Error al revertir" : "Error reverting");
-                if (uText) uText.textContent = errMsg;
-              }
-            };
-          }
+          btn.classList.add("saved");
+          btn.innerHTML = `<ha-icon icon="mdi:check-circle"></ha-icon><span class="btn-text">${this._t("automation_created")}</span>`;
         } catch (err) {
-          console.error("Nexus MCP Card: Action failed:", err);
-          allGroupBtns.forEach((b) => (b.disabled = false));
+          console.error("Nexus MCP Card: Failed to create automation:", err);
+          btn.disabled = false;
           btn.classList.add("error");
-          const rawErrMsg = (err && (err.message || err.error)) || (isEs ? "Error al procesar" : "Error processing");
-          const cleanErrMsg = String(rawErrMsg).split("\n")[0].substring(0, 90);
-          btn.innerHTML = `<ha-icon icon="mdi:alert-circle"></ha-icon><span class="btn-text">${escapeHtml(cleanErrMsg)}</span>`;
+          const errMsg = (err && (err.message || err.error)) || (this._t("error_creating"));
+          btn.innerHTML = `<ha-icon icon="mdi:alert-circle"></ha-icon><span class="btn-text">${escapeHtml(errMsg)}</span>`;
+        }
+      };
+    });
+
+    // Attach create helper click events
+    const helperButtons = container.querySelectorAll(".code-save-helper-btn");
+    helperButtons.forEach((btn) => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const rawCode = decodeURIComponent(btn.getAttribute("data-code") || "");
+        if (!rawCode) return;
+
+        btn.disabled = true;
+        const textSpan = btn.querySelector(".btn-text");
+        if (textSpan) textSpan.textContent = this._t("creating_helper");
+
+        try {
+          const res = await this._hass.callWS({
+            type: "nexus_mcp/yaml_to_json",
+            yaml: rawCode,
+          });
+
+          if (!res || !res.is_helper || !res.helper_domain || !res.data) {
+            throw new Error(this._t("invalid_helper"));
+          }
+
+          await this._hass.callWS({
+            type: `${res.helper_domain}/create`,
+            ...res.data,
+          });
+
+          btn.classList.add("saved");
+          btn.innerHTML = `<ha-icon icon="mdi:check-circle"></ha-icon><span class="btn-text">${this._t("helper_created")}</span>`;
+        } catch (err) {
+          console.error("Nexus MCP Card: Failed to create helper:", err);
+          btn.disabled = false;
+          btn.classList.add("error");
+          const errMsg = (err && (err.message || err.error)) || (this._t("error_creating_helper"));
+          btn.innerHTML = `<ha-icon icon="mdi:alert-circle"></ha-icon><span class="btn-text">${escapeHtml(errMsg)}</span>`;
         }
       };
     });
@@ -2647,7 +1696,6 @@ class NexusMcpCard extends HTMLElement {
         e.stopPropagation();
         const rawCode = decodeURIComponent(btn.getAttribute("data-code") || "");
         if (!rawCode) return;
-        const isEs = this._isSpanish();
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(rawCode);
@@ -2662,10 +1710,10 @@ class NexusMcpCard extends HTMLElement {
             document.body.removeChild(textarea);
           }
           btn.classList.add("copied");
-          btn.innerHTML = `<ha-icon icon="mdi:check"></ha-icon><span class="copy-text">${isEs ? "¡Copiado!" : "Copied!"}</span>`;
+          btn.innerHTML = `<ha-icon icon="mdi:check"></ha-icon><span class="copy-text">${this._t("copied")}</span>`;
           setTimeout(() => {
             btn.classList.remove("copied");
-            btn.innerHTML = `<ha-icon icon="mdi:content-copy"></ha-icon><span class="copy-text">${isEs ? "Copiar código" : "Copy code"}</span>`;
+            btn.innerHTML = `<ha-icon icon="mdi:content-copy"></ha-icon><span class="copy-text">${this._t("copy_code")}</span>`;
           }, 1800);
         } catch (err) {
           console.error("Nexus MCP Card: Failed to copy code:", err);
@@ -2689,7 +1737,7 @@ class NexusMcpCard extends HTMLElement {
     const imageToSend = this._attachedImage;
     this._setAttachedImage(null);
 
-    const messageText = text || (imageToSend ? "Analiza esta imagen adjunta." : "");
+    const messageText = text || (imageToSend ? this._t("analyze_image_prompt") : "");
 
     // 1. Add user message
     this._messages.push({
@@ -2710,13 +1758,13 @@ class NexusMcpCard extends HTMLElement {
         <div class="bubble-header">
           <div class="bubble-label">🤖 ${escapeHtml(agentName)}</div>
         </div>
-        <div class="bubble-content" style="font-style: italic; opacity: 0.7;">${imageToSend ? "Analizando imagen y pensando..." : "Pensando..."}</div>
+        <div class="bubble-content" style="font-style: italic; opacity: 0.7;">${imageToSend ? this._t("thinking_image") : this._t("thinking")}</div>
       `;
       container.appendChild(waitingBubble);
       this._scrollToBottom(true);
     }
 
-    const userLang = this._hass?.locale?.language || this._hass?.language || (this._isSpanish() ? "es" : "en");
+    const userLang = this._hass?.locale?.language || this._hass?.language || this._lang();
 
     let reply = "";
     try {
@@ -2728,7 +1776,7 @@ class NexusMcpCard extends HTMLElement {
               () =>
                 reject(
                   new Error(
-                    "Tiempo de espera agotado. El modelo o servidor tardó demasiado en responder."
+                    this._t("timeout")
                   )
                 ),
               ms
@@ -2751,7 +1799,7 @@ class NexusMcpCard extends HTMLElement {
         reply =
           res?.response?.speech?.plain?.speech ||
           res?.response?.card?.text ||
-          "Imagen procesada correctamente.";
+          this._t("image_processed");
         if (res?.conversation_id) {
           this._conversationId = res.conversation_id;
         }
@@ -2774,7 +1822,7 @@ class NexusMcpCard extends HTMLElement {
         reply =
           res?.response?.speech?.plain?.speech ||
           res?.response?.card?.text ||
-          "Comando procesado correctamente.";
+          this._t("command_processed");
 
         if (res?.conversation_id) {
           this._conversationId = res.conversation_id;
@@ -2797,7 +1845,7 @@ class NexusMcpCard extends HTMLElement {
       this._messages.push({
         role: "assistant",
         agent_name: "Error",
-        content: `Error al procesar: ${err.message || JSON.stringify(err)}`,
+        content: `${this._t("processing_error")}: ${err.message || JSON.stringify(err)}`,
         timestamp: Date.now(),
       });
       this._saveHistoryForAgent(agentId);
@@ -2832,10 +1880,10 @@ class NexusMcpCard extends HTMLElement {
 
       // Send conversational reset command to active agent via WebSocket
       try {
-        const resetLang = this._hass?.locale?.language || this._hass?.language || (this._isSpanish() ? "es" : "en");
+        const resetLang = this._hass?.locale?.language || this._hass?.language || this._lang();
         await this._hass.callWS({
           type: "conversation/process",
-          text: "nueva conversación",
+          text: this._lang() === "es" ? "nueva conversación" : "new conversation",
           agent_id: agentId,
           language: resetLang,
         });
@@ -2917,13 +1965,16 @@ class NexusMcpCardEditor extends HTMLElement {
     }
   }
 
+  _lang() {
+    return nexusResolveLang(this._config, this._hass);
+  }
+
+  _t(key, vars) {
+    return nexusT(this._lang(), key, vars);
+  }
+
   _isSpanish() {
-    if (this._config && this._config.language) {
-      return this._config.language === "es";
-    }
-    const haObj = this._hass || document.querySelector("home-assistant")?.hass;
-    const lang = haObj?.locale?.language || haObj?.language || haObj?.selectedLanguage || navigator.language || "en";
-    return String(lang).toLowerCase().startsWith("es");
+    return this._lang() === "es";
   }
 
   _getAgents() {
@@ -2940,25 +1991,22 @@ class NexusMcpCardEditor extends HTMLElement {
     if (!this._hass || !this._config) return;
     this._rendered = true;
 
-    const isEs = this._isSpanish();
     const agents = this._getAgents();
     this._lastAgentIds = agents.map((a) => a.id).sort().join(",");
 
-    const autoLabel = isEs ? "(Automático / Selector en vivo)" : "(Automatic / Live Selector)";
+    const autoLabel = this._t("editor_agent_auto");
     let optionsHtml = `<option value="">${autoLabel}</option>`;
     for (const ag of agents) {
       const isSel = this._config?.agent_id === ag.id ? "selected" : "";
       optionsHtml += `<option value="${escapeHtml(ag.id)}" ${isSel}>${escapeHtml(ag.name)}</option>`;
     }
 
-    const titleLabel = isEs ? "Título de la tarjeta" : "Card Title";
-    const agentLabel = isEs ? "IA / Agente predeterminado (Opcional)" : "Default AI / Agent (Optional)";
-    const langLabel = isEs ? "Idioma de la interfaz" : "Interface Language";
-    const autoLang = isEs ? "(Automático según Home Assistant)" : "(Automatic based on Home Assistant)";
+    const titleLabel = this._t("editor_title");
+    const agentLabel = this._t("editor_agent");
+    const langLabel = this._t("editor_language");
+    const autoLang = this._t("editor_language_auto");
     const currentLang = this._config?.language || "";
-    const tipLabel = isEs
-      ? "La tarjeta incluye un selector en su cabecera para cambiar de modelo de IA al vuelo."
-      : "The card includes a live selector in its header to switch AI models on the fly.";
+    const tipLabel = this._t("editor_tip");
 
     this.innerHTML = `
       <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
@@ -2981,8 +2029,9 @@ class NexusMcpCardEditor extends HTMLElement {
           ${langLabel}
           <select id="cfg-lang" style="padding: 8px 12px; border-radius: 6px; border: 1px solid var(--divider-color, #ccc); background: var(--card-background-color, inherit); color: var(--primary-text-color, inherit); cursor: pointer;">
             <option value="" ${currentLang === "" ? "selected" : ""}>${autoLang}</option>
-            <option value="es" ${currentLang === "es" ? "selected" : ""}>Español</option>
-            <option value="en" ${currentLang === "en" ? "selected" : ""}>English</option>
+            ${Object.entries(NEXUS_TRANSLATIONS)
+              .map(([code, dict]) => `<option value="${code}" ${currentLang === code ? "selected" : ""}>${escapeHtml(dict._language_name || code)}</option>`)
+              .join("")}
           </select>
         </label>
         <small style="color: var(--secondary-text-color, #666);">
@@ -3040,8 +2089,7 @@ class NexusMcpCardEditor extends HTMLElement {
     if (currentAgentIds === this._lastAgentIds) return;
 
     this._lastAgentIds = currentAgentIds;
-    const isEs = this._isSpanish();
-    const autoLabel = isEs ? "(Automático / Selector en vivo)" : "(Automatic / Live Selector)";
+    const autoLabel = this._t("editor_agent_auto");
     const currentVal = this._config?.agent_id || agentSelect.value || "";
 
     let optionsHtml = `<option value="">${autoLabel}</option>`;
@@ -3057,7 +2105,7 @@ class NexusMcpCardEditor extends HTMLElement {
 customElements.define("nexus-mcp-card", NexusMcpCard);
 customElements.define("nexus-mcp-card-editor", NexusMcpCardEditor);
 console.info(
-  "%c NEXUS MCP CARD %c v1.7.1 Ready ",
+  "%c NEXUS MCP CARD %c v1.6.0 Ready ",
   "color: white; background: #03a9f4; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;",
   "color: #03a9f4; background: #e1f5fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;"
 );
